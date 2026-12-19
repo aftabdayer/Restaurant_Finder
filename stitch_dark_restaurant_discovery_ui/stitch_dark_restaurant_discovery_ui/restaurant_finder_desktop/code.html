@@ -1,0 +1,751 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Finder — Desktop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F2A65A',
+        'on-primary': '#1F1406',
+        'primary-container': '#332516',
+        'on-primary-container': '#F6BE82',
+        'secondary': '#A1A6AA',
+        'on-secondary': '#111315',
+        'secondary-container': '#24292D',
+        'on-secondary-container': '#D6D8DA',
+        'background': '#111315',
+        'on-background': '#F4F1EA',
+        'surface': '#111315',
+        'on-surface': '#F4F1EA',
+        'surface-container-low': '#16191C',
+        'surface-container': '#1B1F22',
+        'surface-container-high': '#23282C',
+        'surface-container-highest': '#2C3237',
+        'on-surface-variant': '#A1A6AA',
+        'outline': '#7A8288',
+        'outline-variant': '#30363A',
+        'success': '#7FA88B',
+        'on-success': '#0F1A12',
+        'success-container': '#1A281E',
+        'on-success-container': '#A8CCB2',
+        'warning': '#E5B567',
+        'on-warning': '#1E1608',
+        'warning-container': '#292216',
+        'on-warning-container': '#F2CE91',
+        'error': '#E57A7A',
+        'on-error': '#210A0A',
+        'error-container': '#2C191A',
+        'on-error-container': '#F4B4B4',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Commissioner"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: #2C3237;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #F2A65A;
+      border: 2px solid #111315;
+      margin-top: -6px;
+    }
+    input[type="range"]:focus-visible::-webkit-slider-thumb {
+      outline: 2px solid #F2A65A;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Compact Top Navigation Bar -->
+    <header class="border-b border-outline-variant bg-surface">
+      <div class="max-w-7xl mx-auto px-xl h-16 flex items-center justify-between gap-lg">
+        <div class="flex items-center gap-md">
+          <div class="w-9 h-9 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-primary" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-md">restaurant</span>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tracking-tight">Restaurant Finder</span>
+        </div>
+
+        <div class="flex items-center gap-lg">
+          <nav aria-label="View states" class="hidden md:inline-flex items-center gap-xs p-xs rounded-full bg-surface-container border border-outline-variant">
+            <button type="button" data-state-btn="results" aria-pressed="true" class="state-btn px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Results</button>
+            <button type="button" data-state-btn="relaxed" aria-pressed="false" class="state-btn px-md py-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Relaxed</button>
+            <button type="button" data-state-btn="loading" aria-pressed="false" class="state-btn px-md py-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Loading</button>
+            <button type="button" data-state-btn="empty" aria-pressed="false" class="state-btn px-md py-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">No results</button>
+            <button type="button" data-state-btn="error" aria-pressed="false" class="state-btn px-md py-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Error</button>
+          </nav>
+
+          <div id="status-badge" class="inline-flex items-center gap-sm px-md py-xs rounded-full bg-success-container border border-outline-variant">
+            <span id="status-dot" class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span id="status-text" data-design-text-token="label-md" class="font-label text-label-md text-on-success-container">Guide ready</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-xl py-2xl">
+      <!-- Editorial Heading -->
+      <section class="mb-2xl max-w-2xl">
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface text-balance mb-sm">
+          Find your next favorite.
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+          Personalized restaurant recommendations ranked by fit, guest rating, and estimated cost—with clear reasoning for every table.
+        </p>
+      </section>
+
+      <!-- Two-Column Discovery Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start">
+        <!-- Left Filter Panel -->
+        <aside aria-label="Search filters" class="lg:col-span-4 rounded-lg bg-surface-container border border-outline-variant p-xl flex flex-col gap-xl">
+          <div class="flex items-center justify-between gap-md pb-sm border-b border-outline-variant">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Preferences</span>
+            <button id="reset-filters-top" type="button" class="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm px-xs">
+              Reset
+            </button>
+          </div>
+          <!-- 1. Searchable Location Selector -->
+          <div class="flex flex-col gap-xs">
+            <label for="location-input" data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Location</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-md pointer-events-none">location_on</span>
+                <input id="location-input" type="search" list="location-options" value="SoHo, New York" placeholder="Search neighborhood or city" class="w-full pl-3xl pr-lg py-md rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change ease-state-change">
+                <datalist id="location-options">
+                  <option value="SoHo, New York"></option>
+                  <option value="West Village, New York"></option>
+                  <option value="Tribeca, New York"></option>
+                  <option value="Lower East Side, New York"></option>
+                  <option value="Williamsburg, Brooklyn"></option>
+                </datalist>
+              </div>
+            </label>
+          </div>
+
+          <!-- 2. Budget Selector -->
+          <fieldset class="flex flex-col gap-sm">
+            <legend data-design-text-token="label-md" class="font-label text-label-md text-on-surface mb-xs">Budget</legend>
+            <div class="grid grid-cols-2 gap-sm" role="group" aria-label="Budget range">
+              <button type="button" data-budget="any" aria-pressed="false" class="budget-btn px-md py-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md text-center transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md">Any budget</span>
+              </button>
+              <button type="button" data-budget="low" aria-pressed="false" class="budget-btn px-md py-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md text-center transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md">Low</span>
+              </button>
+              <button type="button" data-budget="medium" aria-pressed="true" class="budget-btn px-md py-sm rounded-md bg-primary-container border border-primary text-on-primary-container font-label text-label-md text-center transition-colors duration-state-change ease-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md">Medium</span>
+              </button>
+              <button type="button" data-budget="high" aria-pressed="false" class="budget-btn px-md py-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md text-center transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md">High</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <!-- 3. Cuisine Multi-Select -->
+          <fieldset class="flex flex-col gap-sm">
+            <legend data-design-text-token="label-md" class="font-label text-label-md text-on-surface mb-xs">Cuisine</legend>
+            <div class="flex flex-wrap gap-sm" role="group" aria-label="Cuisine types">
+              <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" class="cuisine-chip inline-flex items-center gap-xs px-md py-sm rounded-full bg-primary-container border border-primary text-on-primary-container font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                <span data-design-text-token="label-md">Italian</span>
+              </button>
+              <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="true" class="cuisine-chip inline-flex items-center gap-xs px-md py-sm rounded-full bg-primary-container border border-primary text-on-primary-container font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                <span data-design-text-token="label-md">Japanese</span>
+              </button>
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="cuisine-chip inline-flex items-center gap-xs px-md py-sm rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md">French</span>
+              </button>
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="cuisine-chip inline-flex items-center gap-xs px-md py-sm rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md">Mediterranean</span>
+              </button>
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="cuisine-chip inline-flex items-center gap-xs px-md py-sm rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md">Modern American</span>
+              </button>
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" type="button" aria-pressed="false" class="cuisine-chip inline-flex items-center gap-xs px-md py-sm rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md">Seafood</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <!-- 4. Minimum Rating Slider (0 to 5) -->
+          <div class="flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-md">
+              <label for="rating-slider" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Minimum rating</label>
+              <span id="rating-value" data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">4.0 / 5</span>
+            </div>
+            <input id="rating-slider" type="range" min="0" max="5" step="0.5" value="4.0" class="w-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">0.0</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">2.5</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">5.0</span>
+            </div>
+          </div>
+
+          <!-- 5. Additional Preferences Text Field -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Additional preferences</span>
+            <input id="preferences-input" type="text" placeholder="e.g. family-friendly, quick service" class="w-full px-md py-md rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change ease-state-change">
+          </label>
+
+          <!-- 6. Number of Recommendations Control -->
+          <div class="flex items-center justify-between gap-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Recommendations</span>
+            <div class="inline-flex items-center gap-sm bg-surface-container-low border border-outline-variant rounded-md p-xs">
+              <button id="count-dec" type="button" aria-label="Decrease recommendations" class="w-8 h-8 rounded-sm inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+              </button>
+              <span id="count-value" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface w-6 text-center tabular-nums">4</span>
+              <button id="count-inc" type="button" aria-label="Increase recommendations" class="w-8 h-8 rounded-sm inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 7. Prominent "Find restaurants" Button -->
+          <button id="find-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+            <span data-design-text-token="label-lg">Find restaurants</span>
+          </button>
+        </aside>
+
+        <!-- Right Results Area -->
+        <section aria-label="Restaurant recommendations" class="lg:col-span-8 flex flex-col gap-lg">
+          <!-- Results Heading & Count -->
+          <div class="flex flex-wrap items-center justify-between gap-md pb-sm border-b border-outline-variant">
+            <h2 id="results-heading" data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface">
+              Recommended in SoHo
+            </h2>
+            <span id="results-count" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">
+              4 recommendations
+            </span>
+          </div>
+
+          <!-- State 1 & 2: Relaxed Filters Banner (shown in 'relaxed' state) -->
+          <div id="relaxed-banner" hidden role="region" aria-label="Relaxed filters notice" data-component-id="banner-warning" data-component-type="banner" data-component-variant="warning" class="rounded-md bg-warning-container border border-outline-variant p-lg flex items-start justify-between gap-md">
+            <div class="flex items-start gap-md">
+              <span class="material-symbols-outlined text-title-md text-warning shrink-0 mt-xs" aria-hidden="true">tune</span>
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-warning-container">Filters slightly relaxed</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-warning-container text-pretty">
+                  No low-budget spots in SoHo currently match a 4.8+ rating with quick service. We broadened the minimum rating to 4.3+ so you can compare the closest options.
+                </p>
+              </div>
+            </div>
+            <button type="button" id="relaxed-reset-btn" class="shrink-0 px-md py-xs rounded-md bg-surface-container border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              Restore exact
+            </button>
+          </div>
+
+          <!-- Subtle Optional AI Comparison-Summary Banner (shown in 'results' and 'relaxed') -->
+          <div id="comparison-banner" role="region" aria-label="AI comparison summary" data-component-id="banner-info" data-component-type="banner" data-component-variant="info" class="rounded-md bg-surface-container border border-outline-variant p-lg flex items-start gap-md">
+            <span class="material-symbols-outlined text-title-md text-primary shrink-0 mt-xs" aria-hidden="true">auto_awesome</span>
+            <div class="flex flex-col gap-xs">
+              <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Comparison summary</h3>
+              <p id="comparison-text" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                All 4 picks sit within a 10-minute walk of SoHo. Osteria Marini leads for unhurried Italian dining, while Kissa Ten offers the fastest midday counter service under $65 for two.
+              </p>
+            </div>
+          </div>
+
+          <!-- Ordered Recommendation Cards (shown in 'results' and 'relaxed') -->
+          <div id="results-list" class="flex flex-col gap-lg">
+            <!-- Card 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-xl flex flex-col gap-md transition-colors duration-state-change ease-state-change hover:border-outline hover:bg-surface-container-high">
+              <header class="flex flex-wrap items-start justify-between gap-md">
+                <div class="flex items-start gap-md min-w-0">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-container border border-primary text-on-primary-container font-mono text-mono-md tabular-nums shrink-0" data-design-text-token="mono-md">
+                    1
+                  </span>
+                  <div class="flex flex-col gap-xs min-w-0">
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Osteria Marini</h3>
+                    <div class="flex flex-wrap items-center gap-xs">
+                      <span data-design-text-token="label-md" class="inline-flex items-center px-sm py-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-md">Italian</span>
+                      <span data-design-text-token="label-md" class="inline-flex items-center px-sm py-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-md">Handmade Pasta</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end shrink-0">
+                  <div class="inline-flex items-center gap-xs">
+                    <span class="material-symbols-outlined text-title-md text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">4.8</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">/ 5</span>
+                  </div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-variant tabular-nums">$85 for two</span>
+                </div>
+              </header>
+              <div class="pt-md border-t border-outline-variant">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Calm, candlelit dining room on Mercer Street with attentive, unhurried service. Seasonal tajarin and a focused Tuscan wine list fit a medium budget without feeling rushed.
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-xl flex flex-col gap-md transition-colors duration-state-change ease-state-change hover:border-outline hover:bg-surface-container-high">
+              <header class="flex flex-wrap items-start justify-between gap-md">
+                <div class="flex items-start gap-md min-w-0">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-mono text-mono-md tabular-nums shrink-0" data-design-text-token="mono-md">
+                    2
+                  </span>
+                  <div class="flex flex-col gap-xs min-w-0">
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Kissa Ten</h3>
+                    <div class="flex flex-wrap items-center gap-xs">
+                      <span data-design-text-token="label-md" class="inline-flex items-center px-sm py-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-md">Japanese</span>
+                      <span data-design-text-token="label-md" class="inline-flex items-center px-sm py-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-md">Small Plates</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end shrink-0">
+                  <div class="inline-flex items-center gap-xs">
+                    <span class="material-symbols-outlined text-title-md text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">4.7</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">/ 5</span>
+                  </div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-variant tabular-nums">$62 for two</span>
+                </div>
+              </header>
+              <div class="pt-md border-t border-outline-variant">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Intimate 18-seat counter near Crosby Street serving crisp katsu sandos, dashi broth bowls, and poured-to-order matcha. Strong value and reliable turnover for a relaxed weeknight meal.
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-xl flex flex-col gap-md transition-colors duration-state-change ease-state-change hover:border-outline hover:bg-surface-container-high">
+              <header class="flex flex-wrap items-start justify-between gap-md">
+                <div class="flex items-start gap-md min-w-0">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-mono text-mono-md tabular-nums shrink-0" data-design-text-token="mono-md">
+                    3
+                  </span>
+                  <div class="flex flex-col gap-xs min-w-0">
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Piccola Cucina Estiatorio</h3>
+                    <div class="flex flex-wrap items-center gap-xs">
+                      <span data-design-text-token="label-md" class="inline-flex items-center px-sm py-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-md">Italian</span>
+                      <span data-design-text-token="label-md" class="inline-flex items-center px-sm py-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-md">Sicilian</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end shrink-0">
+                  <div class="inline-flex items-center gap-xs">
+                    <span class="material-symbols-outlined text-title-md text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">4.5</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">/ 5</span>
+                  </div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-variant tabular-nums">$90 for two</span>
+                </div>
+              </header>
+              <div class="pt-md border-t border-outline-variant">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Lively Spring Street trattoria specializing in coastal Sicilian dishes—wood-grilled branzino and pistachio busiate. Slightly louder room, ideal if you enjoy energetic neighborhood dining.
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container border border-outline-variant p-xl flex flex-col gap-md transition-colors duration-state-change ease-state-change hover:border-outline hover:bg-surface-container-high">
+              <header class="flex flex-wrap items-start justify-between gap-md">
+                <div class="flex items-start gap-md min-w-0">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-mono text-mono-md tabular-nums shrink-0" data-design-text-token="mono-md">
+                    4
+                  </span>
+                  <div class="flex flex-col gap-xs min-w-0">
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Soba Totto SoHo</h3>
+                    <div class="flex flex-wrap items-center gap-xs">
+                      <span data-design-text-token="label-md" class="inline-flex items-center px-sm py-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-md">Japanese</span>
+                      <span data-design-text-token="label-md" class="inline-flex items-center px-sm py-xs rounded-full bg-surface-container-high border border-outline-variant text-on-surface-variant font-label text-label-md">Noodles</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end shrink-0">
+                  <div class="inline-flex items-center gap-xs">
+                    <span class="material-symbols-outlined text-title-md text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">4.4</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">/ 5</span>
+                  </div>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-variant tabular-nums">$58 for two</span>
+                </div>
+              </header>
+              <div class="pt-md border-t border-outline-variant">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Quiet, minimalist dining room focused on hand-cut buckwheat soba and charcoal yakitori skewers. Consistently fast kitchen pacing makes it easy to fit before an evening show.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- State 3: Loading Skeletons -->
+          <div id="state-loading" hidden aria-busy="true" class="flex flex-col gap-lg">
+            <div class="rounded-md bg-surface-container border border-outline-variant p-lg flex items-start gap-md">
+              <div class="w-6 h-6 rounded-full bg-surface-container-highest shrink-0"></div>
+              <div class="flex flex-col gap-sm w-full">
+                <div class="h-4 w-40 rounded-sm bg-surface-container-highest"></div>
+                <div class="h-3 w-full rounded-sm bg-surface-container-high"></div>
+                <div class="h-3 w-3/4 rounded-sm bg-surface-container-high"></div>
+              </div>
+            </div>
+            <div class="rounded-lg bg-surface-container border border-outline-variant p-xl flex flex-col gap-md">
+              <div class="flex flex-wrap items-start justify-between gap-md">
+                <div class="flex items-start gap-md min-w-0">
+                  <div class="w-8 h-8 rounded-full bg-surface-container-highest shrink-0"></div>
+                  <div class="flex flex-col gap-sm min-w-0">
+                    <div class="h-5 w-44 rounded-sm bg-surface-container-highest"></div>
+                    <div class="flex gap-xs">
+                      <div class="h-6 w-16 rounded-full bg-surface-container-high"></div>
+                      <div class="h-6 w-24 rounded-full bg-surface-container-high"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end gap-xs shrink-0">
+                  <div class="h-5 w-16 rounded-sm bg-surface-container-highest"></div>
+                  <div class="h-4 w-20 rounded-sm bg-surface-container-high"></div>
+                </div>
+              </div>
+              <div class="pt-md border-t border-outline-variant flex flex-col gap-xs">
+                <div class="h-3 w-full rounded-sm bg-surface-container-high"></div>
+                <div class="h-3 w-5/6 rounded-sm bg-surface-container-high"></div>
+              </div>
+            </div>
+            <div class="rounded-lg bg-surface-container border border-outline-variant p-xl flex flex-col gap-md">
+              <div class="flex flex-wrap items-start justify-between gap-md">
+                <div class="flex items-start gap-md min-w-0">
+                  <div class="w-8 h-8 rounded-full bg-surface-container-highest shrink-0"></div>
+                  <div class="flex flex-col gap-sm min-w-0">
+                    <div class="h-5 w-36 rounded-sm bg-surface-container-highest"></div>
+                    <div class="flex gap-xs">
+                      <div class="h-6 w-20 rounded-full bg-surface-container-high"></div>
+                      <div class="h-6 w-20 rounded-full bg-surface-container-high"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end gap-xs shrink-0">
+                  <div class="h-5 w-16 rounded-sm bg-surface-container-highest"></div>
+                  <div class="h-4 w-20 rounded-sm bg-surface-container-high"></div>
+                </div>
+              </div>
+              <div class="pt-md border-t border-outline-variant flex flex-col gap-xs">
+                <div class="h-3 w-full rounded-sm bg-surface-container-high"></div>
+                <div class="h-3 w-4/5 rounded-sm bg-surface-container-high"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- State 4: Empty / No Results with Suggested Locations -->
+          <article id="state-empty" hidden data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-container border border-outline-variant p-2xl flex flex-col items-start gap-lg">
+            <div class="w-12 h-12 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface-variant" aria-hidden="true">
+              <span class="material-symbols-outlined text-headline-md">search_off</span>
+            </div>
+            <header class="flex flex-col gap-xs max-w-prose">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">No restaurants matched these exact filters</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                We could not find spots matching every constraint in this area. Try switching to a nearby neighborhood with stronger matches or reset your filters.
+              </p>
+            </header>
+            <div class="flex flex-col gap-sm w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Suggested locations</span>
+              <div class="flex flex-wrap items-center gap-sm">
+                <button type="button" data-suggest-location="SoHo, New York" class="suggest-loc-btn inline-flex items-center gap-xs px-md py-sm rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="label-md">SoHo, New York</span>
+                </button>
+                <button type="button" data-suggest-location="West Village, New York" class="suggest-loc-btn inline-flex items-center gap-xs px-md py-sm rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="label-md">West Village, New York</span>
+                </button>
+                <button type="button" data-suggest-location="Lower East Side, New York" class="suggest-loc-btn inline-flex items-center gap-xs px-md py-sm rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="label-md">Lower East Side</span>
+                </button>
+                <button type="button" data-suggest-location="Williamsburg, Brooklyn" class="suggest-loc-btn inline-flex items-center gap-xs px-md py-sm rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="label-md">Williamsburg</span>
+                </button>
+              </div>
+            </div>
+            <footer class="pt-sm">
+              <button id="empty-reset-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded-md bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-highest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg">Reset filters</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- State 5: Recoverable Error -->
+          <article id="state-error" hidden role="alert" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-container border border-outline-variant p-2xl flex flex-col items-start gap-lg">
+            <div class="w-12 h-12 rounded-full bg-error-container border border-outline-variant flex items-center justify-center text-error" aria-hidden="true">
+              <span class="material-symbols-outlined text-headline-md">error_outline</span>
+            </div>
+            <header class="flex flex-col gap-xs max-w-prose">
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Could not load recommendations</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                The recommendation service timed out while ranking restaurants. Your selected filters are preserved—try again in a moment.
+              </p>
+            </header>
+            <footer class="flex flex-wrap items-center gap-md pt-sm">
+              <button id="error-retry-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+                <span data-design-text-token="label-lg">Try again</span>
+              </button>
+              <button id="error-reset-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded-md bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-highest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-lg">Reset filters</span>
+              </button>
+            </footer>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Unified State Management across all 5 states
+    const stateBtns = document.querySelectorAll('.state-btn');
+    const resultsHeading = document.getElementById('results-heading');
+    const resultsCount = document.getElementById('results-count');
+    const relaxedBanner = document.getElementById('relaxed-banner');
+    const comparisonBanner = document.getElementById('comparison-banner');
+    const resultsList = document.getElementById('results-list');
+    const stateLoading = document.getElementById('state-loading');
+    const stateEmpty = document.getElementById('state-empty');
+    const stateError = document.getElementById('state-error');
+    const statusBadge = document.getElementById('status-badge');
+    const statusDot = document.getElementById('status-dot');
+    const statusText = document.getElementById('status-text');
+    const locationInput = document.getElementById('location-input');
+
+    function setState(mode) {
+      stateBtns.forEach((btn) => {
+        const active = btn.dataset.stateBtn === mode;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.className = active
+          ? 'state-btn px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'
+          : 'state-btn px-md py-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+      });
+
+      const loc = locationInput.value.trim() || 'SoHo, New York';
+      const shortLoc = loc.split(',')[0];
+
+      relaxedBanner.hidden = true;
+      comparisonBanner.hidden = true;
+      resultsList.hidden = true;
+      stateLoading.hidden = true;
+      stateEmpty.hidden = true;
+      stateError.hidden = true;
+
+      if (mode === 'results') {
+        resultsHeading.textContent = `Recommended in ${shortLoc}`;
+        resultsCount.textContent = '4 recommendations';
+        comparisonBanner.hidden = false;
+        resultsList.hidden = false;
+        statusBadge.className = 'inline-flex items-center gap-sm px-md py-xs rounded-full bg-success-container border border-outline-variant';
+        statusDot.className = 'w-2 h-2 rounded-full bg-success';
+        statusText.className = 'font-label text-label-md text-on-success-container';
+        statusText.textContent = 'Guide ready';
+      } else if (mode === 'relaxed') {
+        resultsHeading.textContent = `Close matches in ${shortLoc}`;
+        resultsCount.textContent = '4 recommendations';
+        relaxedBanner.hidden = false;
+        comparisonBanner.hidden = false;
+        resultsList.hidden = false;
+        statusBadge.className = 'inline-flex items-center gap-sm px-md py-xs rounded-full bg-warning-container border border-outline-variant';
+        statusDot.className = 'w-2 h-2 rounded-full bg-warning';
+        statusText.className = 'font-label text-label-md text-on-warning-container';
+        statusText.textContent = 'Filters relaxed';
+      } else if (mode === 'loading') {
+        resultsHeading.textContent = `Evaluating spots in ${shortLoc}...`;
+        resultsCount.textContent = 'Searching';
+        stateLoading.hidden = false;
+        statusBadge.className = 'inline-flex items-center gap-sm px-md py-xs rounded-full bg-primary-container border border-outline-variant';
+        statusDot.className = 'w-2 h-2 rounded-full bg-primary';
+        statusText.className = 'font-label text-label-md text-on-primary-container';
+        statusText.textContent = 'Finding tables';
+      } else if (mode === 'empty') {
+        resultsHeading.textContent = loc;
+        resultsCount.textContent = '0 recommendations';
+        stateEmpty.hidden = false;
+        statusBadge.className = 'inline-flex items-center gap-sm px-md py-xs rounded-full bg-surface-container border border-outline-variant';
+        statusDot.className = 'w-2 h-2 rounded-full bg-outline';
+        statusText.className = 'font-label text-label-md text-on-surface-variant';
+        statusText.textContent = 'No exact matches';
+      } else if (mode === 'error') {
+        resultsHeading.textContent = loc;
+        resultsCount.textContent = 'Request interrupted';
+        stateError.hidden = false;
+        statusBadge.className = 'inline-flex items-center gap-sm px-md py-xs rounded-full bg-error-container border border-outline-variant';
+        statusDot.className = 'w-2 h-2 rounded-full bg-error';
+        statusText.className = 'font-label text-label-md text-on-error-container';
+        statusText.textContent = 'Connection issue';
+      }
+    }
+
+    stateBtns.forEach((btn) => {
+      btn.addEventListener('click', () => setState(btn.dataset.stateBtn));
+    });
+
+    // Interactive filter controls
+    const budgetBtns = document.querySelectorAll('.budget-btn');
+    budgetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        budgetBtns.forEach((b) => {
+          b.setAttribute('aria-pressed', 'false');
+          b.className = 'budget-btn px-md py-sm rounded-md bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md text-center transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+        });
+        btn.setAttribute('aria-pressed', 'true');
+        btn.className = 'budget-btn px-md py-sm rounded-md bg-primary-container border border-primary text-on-primary-container font-label text-label-md text-center transition-colors duration-state-change ease-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+      });
+    });
+
+    const cuisineChips = document.querySelectorAll('.cuisine-chip');
+    cuisineChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const pressed = chip.getAttribute('aria-pressed') === 'true';
+        const next = !pressed;
+        chip.setAttribute('aria-pressed', String(next));
+        const label = chip.querySelector('[data-design-text-token="label-md"]').textContent;
+        if (next) {
+          chip.className = 'cuisine-chip inline-flex items-center gap-xs px-md py-sm rounded-full bg-primary-container border border-primary text-on-primary-container font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          chip.innerHTML = `<span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span><span data-design-text-token="label-md">${label}</span>`;
+        } else {
+          chip.className = 'cuisine-chip inline-flex items-center gap-xs px-md py-sm rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          chip.innerHTML = `<span data-design-text-token="label-md">${label}</span>`;
+        }
+      });
+    });
+
+    const slider = document.getElementById('rating-slider');
+    const ratingVal = document.getElementById('rating-value');
+    slider.addEventListener('input', () => {
+      ratingVal.textContent = `${parseFloat(slider.value).toFixed(1)} / 5`;
+    });
+
+    let count = 4;
+    const countVal = document.getElementById('count-value');
+    document.getElementById('count-dec').addEventListener('click', () => {
+      if (count > 1) {
+        count--;
+        countVal.textContent = String(count);
+      }
+    });
+    document.getElementById('count-inc').addEventListener('click', () => {
+      if (count < 10) {
+        count++;
+        countVal.textContent = String(count);
+      }
+    });
+
+    // Find restaurants triggers realistic loading -> results/relaxed transition
+    document.getElementById('find-btn').addEventListener('click', () => {
+      setState('loading');
+      setTimeout(() => {
+        const minRating = parseFloat(slider.value);
+        setState(minRating >= 4.8 ? 'relaxed' : 'results');
+      }, 650);
+    });
+
+    // Recovery & suggestion actions
+    document.querySelectorAll('.suggest-loc-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        locationInput.value = btn.dataset.suggestLocation;
+        setState('results');
+      });
+    });
+
+    function resetAll() {
+      locationInput.value = 'SoHo, New York';
+      slider.value = '4.0';
+      ratingVal.textContent = '4.0 / 5';
+      count = 4;
+      countVal.textContent = '4';
+      setState('results');
+    }
+
+    document.getElementById('reset-filters-top').addEventListener('click', resetAll);
+    document.getElementById('empty-reset-btn').addEventListener('click', resetAll);
+    document.getElementById('error-reset-btn').addEventListener('click', resetAll);
+    document.getElementById('relaxed-reset-btn').addEventListener('click', resetAll);
+    document.getElementById('error-retry-btn').addEventListener('click', () => {
+      setState('loading');
+      setTimeout(() => setState('results'), 550);
+    });
+  </script>
+
+
+</body></html>
