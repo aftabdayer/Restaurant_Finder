@@ -54,7 +54,7 @@ npm run dev
 Set `VITE_API_BASE_URL` in `frontend/.env.local` to the API origin. Set
 the backend's `CORS_ORIGINS` to a comma-separated list of exact frontend origins
 (for local development, `http://localhost:5173`). See
-[deployment-plan.md](deployment-plan.md) for the Railway and Vercel setup.
+[deployment-plan.md](deployment-plan.md) for the Render Free and Vercel setup.
 
 Run tests:
 
